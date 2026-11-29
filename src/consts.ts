@@ -3,6 +3,8 @@ export const SITE_DESCRIPTION = '11년 차 개발자 감성개발자의 개발 �
 export const SITE_URL = import.meta.env.PUBLIC_SITE_URL || 'https://blog.lovizu.com';
 
 // Google AdSense (publisher account shared with tv-blog; site lovizu.com covers blog.lovizu.com)
+// Ads and GA run only on this hostname (blocks localhost, private IPs and other preview hosts).
+export const LIVE_HOST = 'blog.lovizu.com';
 export const ADSENSE_CLIENT = 'ca-pub-1322828698634218';
 // Dedicated ad units created for blog.lovizu.com in the shared AdSense account.
 export const AD_SLOTS = {

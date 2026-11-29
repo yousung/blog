@@ -1,5 +1,5 @@
 ---
-import { SITE_DESCRIPTION, SITE_TITLE, SITE_URL } from '../consts';
+import { LIVE_HOST, SITE_DESCRIPTION, SITE_TITLE, SITE_URL } from '../consts';
 import { getPublicImageMetadata } from '../lib/public-images.mjs';
 
 interface Props {
@@ -110,6 +110,9 @@ const jsonLd =
 <html lang="ko" data-theme="light">
   <head>
     <meta charset="UTF-8" />
+    <script is:inline define:vars={{ LIVE_HOST }}>
+      window.__lovizuLiveHost = location.hostname === LIVE_HOST;
+    </script>
     <script is:inline>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
@@ -139,6 +142,7 @@ const jsonLd =
           }
           appendScript('lovizu-ga', 'https://www.googletagmanager.com/gtag/js?id=G-R5MVZZDBHM');
         }
+        if (!window.__lovizuLiveHost) return;
         events.forEach(function (event) { window.addEventListener(event, loadAnalytics, { passive: true, once: true }); });
       })();
     </script>
@@ -187,6 +191,7 @@ const jsonLd =
     <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
     {shouldLoadAdSense && <script is:inline>
       (function () {
+        if (!window.__lovizuLiveHost) return;
         var events = ['pointerdown', 'keydown', 'touchstart', 'scroll'];
         var observer;
         function removeListeners() {
