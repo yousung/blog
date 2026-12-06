@@ -61,6 +61,8 @@ tistoryUrl: "https://tistory.lovizu.com/entry/winter-exercise-plan-12-weeks"
 
 심장·혈압 관련 질환이 있거나 평소 추위에 유난히 약하다면, 겨울 바깥 운동의 강도와 시간은 담당 의사와 먼저 상의하는 편이 안전합니다. 이 글의 기준은 건강한 성인의 일반적인 생활 계획이지, 개인의 건강 상태를 판단하는 기준이 아닙니다.
 
+출근 전 영하권 아침에 나갈지 말지를 체감온도로 가르는 기준과, 운동 중 바로 들어와야 할 저체온증·동상 신호는 [한파 아침 운동 기준](/posts/cold-morning-exercise-checklist/)에서 더 자세히 다룹니다.
+
 ![눈 내리는 저녁 거실에서 제자리 걷기와 팔 돌리기로 준비운동하는 사람 일러스트](/images/tistory/winter-exercise-plan-12-weeks/2.jpg)
 
 <p style="font-size:13px;color:#888;text-align:center;">일러스트: 눈 내리는 저녁, 실내에서 준비운동으로 몸을 데우는 모습</p>
