@@ -5,17 +5,19 @@ import GiscusComments from '../../components/GiscusComments.astro';
 import TagList from '../../components/TagList.astro';
 import AdSlot from '../../components/ads/AdSlot.astro';
 import { AD_SLOTS } from '../../consts';
-import { getPublishedPosts } from '../../lib/posts';
+import { getPublishedPosts, relatedPosts, adjacentPosts } from '../../lib/posts';
 
 export async function getStaticPaths() {
   const posts = getPublishedPosts(await getCollection('posts'));
   return posts.map((post) => ({
     params: { slug: post.data.slug },
-    props: { post }
+    props: { post, posts }
   }));
 }
 
-const { post } = Astro.props;
+const { post, posts } = Astro.props;
+const related = relatedPosts(post, posts);
+const { previous, next } = adjacentPosts(post, posts);
 const { Content } = await render(post);
 const basePath = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
 // The rendered HTML handles Markdown, reference images, and literal <img> tags
@@ -57,10 +59,23 @@ const authorName = post.data.author === 'BLOA Team' ? '감성개발자' : post.d
     </div>
     <AdSlot slot={AD_SLOTS.postMultiplex} variant="multiplex" />
   </article>
+  {(related.length > 0 || previous || next) && <nav aria-label="글 탐색" class="post-navigation">
+    {related.length > 0 && <section aria-labelledby="related-heading">
+      <h2 id="related-heading">관련 글</h2>
+      <ul>{related.map((item) => <li><a href={`${basePath}posts/${item.data.slug}/`}>{item.data.title}</a></li>)}</ul>
+    </section>}
+    {(previous || next) && <section aria-labelledby="adjacent-heading">
+      <h2 id="adjacent-heading">같은 카테고리의 글</h2>
+      {previous && <p>이전 글: <a href={`${basePath}posts/${previous.data.slug}/`}>{previous.data.title}</a></p>}
+      {next && <p>다음 글: <a href={`${basePath}posts/${next.data.slug}/`}>{next.data.title}</a></p>}
+    </section>}
+  </nav>}
   <GiscusComments />
 </BaseLayout>
 
 <style>
+  .post-navigation { margin: var(--space-8) 0; padding: var(--space-6); border: 1px solid var(--border-default); border-radius: var(--radius-md); }
+  .post-navigation li, .post-navigation p { margin: 0.6em 0; }
   .post-layout {
     display: grid;
     gap: var(--space-8);
