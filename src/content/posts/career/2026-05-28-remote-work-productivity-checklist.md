@@ -55,6 +55,8 @@ ILO는 재택근무가 유연성을 높일 수 있지만 근무시간이 늘어�
 
 ILO는 재택근무에서 인체공학적 환경이 나쁘면 물리적 위험과 건강 문제가 커질 수 있다고 설명합니다. 비싼 장비를 다 사기 전에도, 모니터 높이, 의자 지지, 손목 각도, 조명, 소음만 정리해도 체감 피로가 줄어듭니다. (출처: [ILO - Working from home: From invisibility to decent work](https://files.ilo.org/digitalguides/en-gb/story/working-from-home), [ILO - Human factors/ergonomics considerations for teleworking](https://www.ilo.org/publications/work-home-human-factorsergonomics-considerations-teleworking))
 
+노트북 하나로 일한다면 화면 높이부터 올리는 것이 가장 싸게 먹힙니다. 1만 원대 거치대를 고를 때 볼 기준은 [홈플래닛 메탈 노트북 거치대 구매 후기 정리](https://pick.lovizu.com/posts/homeplanet-metal-laptop-stand-review/)를 참고하면 됩니다.
+
 ### 2-5. 퇴근 신호를 물리적으로 만듭니다
 
 재택근무는 출근보다 퇴근이 더 어렵습니다. 노트북 덮기, 메신저 상태 변경, 내일 첫 작업 한 줄 적기 같은 종료 루틴이 있어야 일과 삶이 섞이지 않습니다. ILO는 재택근무가 일과 사생활의 경계를 흐릴 수 있다고 강조합니다. (출처: [ILO - Working from home: From invisibility to decent work](https://files.ilo.org/digitalguides/en-gb/story/working-from-home))

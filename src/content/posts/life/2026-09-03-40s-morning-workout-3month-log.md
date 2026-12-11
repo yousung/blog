@@ -50,6 +50,8 @@ tistoryUrl: "https://tistory.lovizu.com/entry/40s-morning-workout-3month-log"
 
 푸시업 개수가 12개에서 30개가 된 게 개인적으로는 제일 뿌듯하다. 처음 시작할 때는 무릎 대고 하는 날도 있었다. 지금은 정자세로 30개를 채우고, 마지막 세트는 발을 소파에 올리고 하는 여유까지 생겼다. 근력은 나이 들어도 는다. 이건 석 달 해보고 확실히 체감했다.
 
+40대 이후 근력 운동이 왜 중요한지는 [근감소증 자가진단과 근력 운동법 정리](https://health.lovizu.com/posts/guhasin-11-sarcopenia-exercise/)를 같이 보면 더 와닿는다.
+
 ## 몸에서 느껴진 변화, 기대 안 했던 것들
 
 체중이나 근력보다 의외의 변화들이 더 좋았다.
