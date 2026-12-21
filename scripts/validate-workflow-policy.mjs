@@ -5,8 +5,8 @@ import { resolve } from "node:path";
 
 const workflowFiles = {
   ".github/workflows/deploy.yml": {
-    mustNotContain: [/\bmain\b/],
-    mustContain: [/\bpush\s*:/, /\bmaster\b/, /\bworkflow_dispatch\s*:/, /actions\/deploy-pages@v4/],
+    mustNotContain: [/\bmain\b/, /^\s+tags\s*:/m],
+    mustContain: [/^on:\s*\n\s+push:\s*\n\s+branches:\s*\['master'\]/m, /^\s+workflow_dispatch:\s*$/m, /actions\/deploy-pages@v4/],
   },
   ".github/workflows/blog-publish.yml": {
     mustNotContain: [/\bmain\b/, /\bpush\s*:/, /actions\/deploy-pages@v4/],

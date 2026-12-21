@@ -1,10 +1,12 @@
 # blog-publish 운영 가이드
 
 ## 워크플로우 개요
-- 파일: `.github/workflows/blog-publish.yml`
+- 파일: `.github/workflows/deploy.yml`
 - 트리거:
-  - PR: 포스트/스크립트 변경 검증
-  - Push(master): 검증 + 빌드 + GitHub Pages 배포
+  - `master` push: 검증 + 빌드 + GitHub Pages 배포
+  - `workflow_dispatch`: 수동 실행
+- 새 글 발행: 검증을 마친 변경을 일반 `master` push로 반영하면 자동 배포된다. 배포 태그는 필요 없다.
+- 배포 확인: Actions에서 `Deploy Astro to GitHub Pages` 실행과 `deploy` job 완료를 확인하고, 홈과 새 글 URL 응답을 확인한다.
 
 ## 실패 로그 확인 포인트
 1. `validate` job
