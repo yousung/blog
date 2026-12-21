@@ -1,13 +1,9 @@
 name: Deploy Astro to GitHub Pages
 
 on:
-  # 임시(2026-12-15 owner 지시): 'deploy-*' 태그 push 때만 배포한다. 글은 태그 없이 계속 쌓는다.
-  # 되돌리기: tags 줄을 지우고 아래 주석 처리한 두 줄(branches, workflow_dispatch)을 푼다.
-  # 이 두 줄은 scripts/validate-workflow-policy.mjs 검사(master, workflow_dispatch 문자열)도 통과시키므로 지우지 않는다.
   push:
-    tags: ['deploy-*']
-    # branches: ['master']
-  # workflow_dispatch:
+    branches: ['master']
+  workflow_dispatch:
 
 permissions:
   contents: read
