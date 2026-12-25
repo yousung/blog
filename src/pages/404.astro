@@ -1,46 +1,22 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { SITE_TITLE } from '../consts';
+import { getCollection } from 'astro:content';
+import { getPublishedPosts } from '../lib/posts';
 const homeHref = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
+const recentPosts = getPublishedPosts(await getCollection('posts')).slice(0, 5);
 ---
-
-<script is:inline>
-  (function () {
-    const homeHref = `${window.location.origin}/`;
-    const searchHref = `${window.location.origin}/search/`;
-    if (
-      window.location.pathname === '/entry' ||
-      window.location.pathname === '/entry/' ||
-      window.location.pathname === '/m/entry' ||
-      window.location.pathname === '/m/entry/'
-    ) {
-      window.location.replace(homeHref);
-      return;
-    }
-    const entryMatch = window.location.pathname.match(/^\/(?:m\/)?entry\/([^/]+)\/?$/);
-    if (entryMatch) {
-      try {
-        const topic = decodeURIComponent(entryMatch[1]).replace(/-/g, ' ');
-        if (topic) {
-          window.location.replace(`${window.location.origin}/search/?q=${encodeURIComponent(topic)}`);
-          return;
-        }
-      } catch (_) {}
-    }
-    const searchMatch = window.location.pathname.match(/^\/search\/(.+?)\/?$/);
-    if (searchMatch) {
-      try {
-        sessionStorage.setItem('__search_q', decodeURIComponent(searchMatch[1]));
-      } catch (_) {}
-      window.location.replace(searchHref);
-      return;
-    }
-    window.location.replace(homeHref);
-  })();
-</script>
 
 <BaseLayout title={`404 | ${SITE_TITLE}`} description="요청한 페이지를 찾을 수 없습니다." noindex={true}>
   <h1>404</h1>
   <p>요청한 페이지를 찾을 수 없습니다.</p>
+  <form action={`${homeHref}search/`} method="get">
+    <label for="not-found-search">글 검색</label>
+    <input id="not-found-search" name="q" type="search" required />
+    <button type="submit">검색</button>
+  </form>
+  <p><a href={`${homeHref}categories/`}>카테고리 보기</a></p>
+  <h2>최신 글</h2>
+  <ul>{recentPosts.map((post) => <li><a href={`${homeHref}posts/${post.data.slug}/`}>{post.data.title}</a></li>)}</ul>
   <p><a href={homeHref}>홈으로 돌아가기</a></p>
 </BaseLayout>
